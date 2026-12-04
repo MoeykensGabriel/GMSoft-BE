@@ -18,6 +18,7 @@ public class AppDbContext : IdentityDbContext<ApplicationUser, ApplicationRole, 
     public DbSet<VehicleKilometersCorrection> VehicleKilometersCorrections => Set<VehicleKilometersCorrection>();
     public DbSet<VehicleKilometersReading> VehicleKilometersReadings => Set<VehicleKilometersReading>();
     public DbSet<Vehicle> Vehicles => Set<Vehicle>();
+    public DbSet<VehicleFuelLoad> VehicleFuelLoads => Set<VehicleFuelLoad>();
     public DbSet<Driver> Drivers => Set<Driver>();
     public DbSet<Zone> Zones => Set<Zone>();
     public DbSet<Customer> Customers => Set<Customer>();
