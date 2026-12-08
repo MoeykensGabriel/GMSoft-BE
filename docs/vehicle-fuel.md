@@ -3,7 +3,11 @@
 Primer paso del control de gastos: la oficina registra cada carga de combustible
 de cada camión. Todos los endpoints requieren Bearer JWT con rol `Admin`:
 401 sin autenticación, 403 sin permiso, 404 si el camión (o la carga) no existe
-y 400 ante datos inválidos. No dependen de ningún módulo extra (`MODULES`).
+y 400 ante datos inválidos.
+
+Son del módulo extra **`control`** (`MODULES`), igual que Control de vehículos y
+Estadísticas: en una instalación sin ese módulo responden 403 con
+`type: "module-disabled"`, y el panel no muestra **Gastos → Combustible**.
 
 ## Capacidad del tanque
 

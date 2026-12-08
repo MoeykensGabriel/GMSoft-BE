@@ -1,3 +1,4 @@
+using GMSoft.API.Modules;
 using GMSoft.Application.Features.Vehicles.KilometersCheck;
 using GMSoft.Application.Features.Vehicles.Correction;
 using GMSoft.Application.Common.Authorization;
@@ -105,8 +106,10 @@ public class VehiclesController : ControllerBase
         return NoContent();
     }
 
+    // Combustible (control de gastos): es del módulo "control", como el resto del control de la flota.
     /// <summary>Litros que entran en el tanque. Con null se borra.</summary>
     [HttpPut("{id:guid}/fuel-tank")]
+    [RequiresModule(InstallationModules.Control)]
     [Authorize(Roles = AppRoles.Admin)]
     public async Task<IActionResult> SetFuelTankCapacity(
         Guid id, SetFuelTankCapacityCommand command, CancellationToken cancellationToken)
@@ -117,12 +120,14 @@ public class VehiclesController : ControllerBase
 
     /// <summary>Historial de cargas de combustible, de la más nueva a la más vieja.</summary>
     [HttpGet("{id:guid}/fuel-loads")]
+    [RequiresModule(InstallationModules.Control)]
     [Authorize(Roles = AppRoles.Admin)]
     public async Task<ActionResult<IReadOnlyList<VehicleFuelLoadDto>>> GetFuelLoads(
         Guid id, [FromQuery] DateOnly? from, [FromQuery] DateOnly? to, CancellationToken cancellationToken)
         => Ok(await _mediator.Send(new GetFuelLoadsQuery(id, from, to), cancellationToken));
 
     [HttpPost("{id:guid}/fuel-loads")]
+    [RequiresModule(InstallationModules.Control)]
     [Authorize(Roles = AppRoles.Admin)]
     public async Task<ActionResult<Guid>> RegisterFuelLoad(
         Guid id, RegisterFuelLoadCommand command, CancellationToken cancellationToken)
@@ -130,6 +135,7 @@ public class VehiclesController : ControllerBase
 
     /// <summary>Anula una carga cargada por error.</summary>
     [HttpDelete("{id:guid}/fuel-loads/{fuelLoadId:guid}")]
+    [RequiresModule(InstallationModules.Control)]
     [Authorize(Roles = AppRoles.Admin)]
     public async Task<IActionResult> DeleteFuelLoad(Guid id, Guid fuelLoadId, CancellationToken cancellationToken)
     {

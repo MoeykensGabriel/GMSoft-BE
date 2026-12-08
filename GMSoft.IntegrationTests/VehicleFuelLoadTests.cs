@@ -1,5 +1,6 @@
 using System.Reflection;
 using GMSoft.API.Controllers;
+using GMSoft.API.Modules;
 using GMSoft.Application.Common;
 using GMSoft.Application.Common.Exceptions;
 using GMSoft.Application.Features.VehicleFuel;
@@ -146,7 +147,7 @@ public class VehicleFuelLoadTests(PostgresFixture fixture)
     }
 
     [Fact]
-    public void Endpoints_son_solo_admin_y_tienen_las_rutas_esperadas()
+    public void Endpoints_son_solo_admin_del_modulo_control_y_tienen_las_rutas_esperadas()
     {
         var expected = new (string Method, Type Verb, string Template)[]
         {
@@ -159,6 +160,8 @@ public class VehicleFuelLoadTests(PostgresFixture fixture)
         {
             var method = typeof(VehiclesController).GetMethod(name)!;
             Assert.Equal("Admin", method.GetCustomAttribute<AuthorizeAttribute>()!.Roles);
+            // Gastos es del módulo "control": en el plan base responde 403.
+            Assert.Equal(InstallationModules.Control, method.GetCustomAttribute<RequiresModuleAttribute>()!.Module);
             Assert.Equal(template, ((HttpMethodAttribute)method.GetCustomAttribute(verb)!).Template);
         }
     }
