@@ -1561,6 +1561,10 @@ namespace GMSoft.Data.Migrations
                     b.Property<DateTime?>("DeletedAt")
                         .HasColumnType("timestamp with time zone");
 
+                    b.Property<decimal?>("FuelTankCapacityLiters")
+                        .HasPrecision(8, 2)
+                        .HasColumnType("numeric(8,2)");
+
                     b.Property<bool>("IsDeleted")
                         .HasColumnType("boolean");
 
@@ -1592,6 +1596,61 @@ namespace GMSoft.Data.Migrations
                         .IsUnique();
 
                     b.ToTable("Vehicles", (string)null);
+                });
+
+            modelBuilder.Entity("GMSoft.Domain.Entities.VehicleFuelLoad", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<DateTime?>("DeletedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<DateOnly>("FueledOn")
+                        .HasColumnType("date");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("boolean");
+
+                    b.Property<bool>("IsFullTank")
+                        .HasColumnType("boolean");
+
+                    b.Property<int?>("Kilometers")
+                        .HasColumnType("integer");
+
+                    b.Property<decimal>("Liters")
+                        .HasPrecision(8, 2)
+                        .HasColumnType("numeric(8,2)");
+
+                    b.Property<string>("Notes")
+                        .HasMaxLength(250)
+                        .HasColumnType("character varying(250)");
+
+                    b.Property<Guid?>("RegisteredByUserId")
+                        .HasColumnType("uuid");
+
+                    b.Property<decimal?>("TotalCost")
+                        .HasPrecision(18, 2)
+                        .HasColumnType("numeric(18,2)");
+
+                    b.Property<DateTime>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<Guid>("VehicleId")
+                        .HasColumnType("uuid");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("VehicleId", "FueledOn");
+
+                    b.ToTable("VehicleFuelLoads", null, t =>
+                        {
+                            t.HasCheckConstraint("CK_VehicleFuelLoads_Liters_Positive", "\"Liters\" > 0");
+                        });
                 });
 
             modelBuilder.Entity("GMSoft.Domain.Entities.VehicleKilometersCorrection", b =>
@@ -2498,6 +2557,17 @@ namespace GMSoft.Data.Migrations
                     b.Navigation("Product");
 
                     b.Navigation("SessionRestock");
+                });
+
+            modelBuilder.Entity("GMSoft.Domain.Entities.VehicleFuelLoad", b =>
+                {
+                    b.HasOne("GMSoft.Domain.Entities.Vehicle", "Vehicle")
+                        .WithMany()
+                        .HasForeignKey("VehicleId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Vehicle");
                 });
 
             modelBuilder.Entity("GMSoft.Domain.Entities.VehicleKilometersCorrection", b =>

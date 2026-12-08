@@ -14,6 +14,7 @@ public class VehicleConfiguration : IEntityTypeConfiguration<Vehicle>
         builder.Property(v => v.Name).IsRequired().HasMaxLength(100);
         builder.Property(v => v.LicensePlate).IsRequired().HasMaxLength(15);
         builder.Property(v => v.Type).HasConversion<int>();
+        builder.Property(v => v.FuelTankCapacityLiters).HasPrecision(8, 2);
 
         // La patente identifica al vehiculo: no puede repetirse.
         builder.HasIndex(v => v.LicensePlate).IsUnique();

@@ -33,6 +33,7 @@ Entrada a la documentación técnica de los dos repositorios. Los manuales de us
 | [Rendimiento por camión](vehicle-performance.md) | Desarrollo: indicadores, filtros y límites de interpretación. |
 | [Control de sesiones](access-control.md) | Desarrollo y soporte: entradas y salidas de los choferes, sesiones perdidas y su causa. |
 | [Kilometraje por camión](vehicle-kilometers.md) | Desarrollo: promedios y mediana de km por salida y por recorrido. |
+| [Combustible por camión](vehicle-fuel.md) | Desarrollo: capacidad del tanque, cargas de combustible y cómo se mide el consumo. |
 | [Pruebas backend](testing.md) | Desarrollo y QA: aplicación, PostgreSQL efímero y recorridos HTTP. |
 | [Simulación local de actividad](../tools/ActivitySimulation/README.md) | Desarrollo y QA: escenarios locales y reversión; no es una herramienta de producción. |
 

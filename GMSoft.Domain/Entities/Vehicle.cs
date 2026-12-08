@@ -32,6 +32,13 @@ public class Vehicle : BaseEntity
     /// </summary>
     public DateTime? KilometersCheckedAt { get; set; }
 
+    /// <summary>
+    /// Litros que entran en el tanque. Null hasta que la oficina lo cargue. Sirve para
+    /// rechazar una carga de combustible que no entra y para acotar el error del consumo
+    /// cuando no se llena el tanque.
+    /// </summary>
+    public decimal? FuelTankCapacityLiters { get; set; }
+
     /// <summary>Choferes que lo tienen asignado. Puede ser más de uno.</summary>
     public ICollection<Driver> Drivers { get; set; } = new List<Driver>();
 

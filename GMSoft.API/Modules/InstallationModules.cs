@@ -7,7 +7,7 @@ namespace GMSoft.API.Modules;
 /// </summary>
 public sealed class InstallationModules
 {
-    /// <summary>Control de choferes, Control de vehículos y Estadísticas.</summary>
+    /// <summary>Control de choferes, Control de vehículos, Estadísticas y Gastos (combustible).</summary>
     public const string Control = "control";
 
     /// <summary>Todos los módulos extra que existen. Un módulo nuevo se suma acá.</summary>
